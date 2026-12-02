@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marialice Segatto | Psicóloga em Goiânia - CRP 09/009142</title>
+<meta name="description" content="Marialice Segatto, psicóloga em Goiânia (Setor Oeste). Psicanálise, psicoterapia psicanalítica, psicoterapia e avaliação psicológica. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracota:#A36550;
+    --rose:#C99C87;
+    --nude:#EAD6C8;
+    --creme:#FBF6F1;
+    --cafe:#493B35;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', 'Segoe UI', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--cafe);background:var(--creme);line-height:1.7;font-size:17px}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1140px,90%);margin:0 auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;color:var(--cafe)}
+  h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1rem}
+  h2 em,h1 em{color:var(--terracota);font-style:italic}
+  .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracota);font-weight:500;margin-bottom:1rem}
+  .lead{font-size:1.08rem;max-width:620px}
+  section{padding:100px 0}
+  .center{text-align:center}
+  .center .lead{margin:0 auto}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--terracota);color:var(--creme);padding:1rem 2rem;border-radius:50px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:.3s;border:1.5px solid var(--terracota)}
+  .btn:hover{background:var(--cafe);border-color:var(--cafe);transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--terracota)}
+  .btn-outline:hover{color:var(--creme)}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+
+  /* Header */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s;padding:22px 0}
+  header.scrolled{background:rgba(251,246,241,.96);box-shadow:0 2px 20px rgba(73,59,53,.08);padding:14px 0;backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:var(--serif);font-size:1.55rem;font-weight:500;line-height:1}
+  .logo small{display:block;font-family:var(--sans);font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--terracota);margin-top:4px}
+  .menu{display:flex;gap:2rem;align-items:center;list-style:none}
+  .menu a{font-size:.9rem;letter-spacing:.05em;transition:.2s}
+  .menu a:hover{color:var(--terracota)}
+  .menu .btn{padding:.7rem 1.4rem;font-size:.75rem;color:var(--creme)}
+  .menu .btn:hover{color:var(--creme)}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:32px;height:24px;position:relative}
+  .burger span{position:absolute;left:0;width:100%;height:2px;background:var(--cafe);transition:.3s}
+  .burger span:nth-child(1){top:2px}.burger span:nth-child(2){top:11px}.burger span:nth-child(3){top:20px}
+  .burger.open span:nth-child(1){top:11px;transform:rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){top:11px;transform:rotate(-45deg)}
+
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;background:linear-gradient(135deg,var(--creme) 0%,var(--nude) 100%);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:var(--rose);opacity:.18;right:-180px;top:-160px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center;position:relative}
+  .hero h1{font-size:clamp(2.6rem,5.5vw,4.3rem);margin-bottom:1.5rem}
+  .hero p{margin-bottom:2.2rem}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+  .crp{font-size:.85rem;letter-spacing:.08em;color:var(--cafe);opacity:.8}
+  .crp strong{font-weight:500;color:var(--terracota)}
+  .hero-art{position:relative;aspect-ratio:4/5;border-radius:240px 240px 20px 20px;background:linear-gradient(160deg,var(--rose),var(--terracota));overflow:hidden;box-shadow:0 30px 60px rgba(73,59,53,.18)}
+  .hero-art img{width:100%;height:100%;object-fit:cover}
+  .hero-art .monogram{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--creme);font-family:var(--serif)}
+  .monogram b{font-size:7rem;font-weight:400;font-style:italic;line-height:1}
+  .monogram span{font-family:var(--sans);font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;margin-top:1rem;opacity:.9}
+  .hero-badge{position:absolute;bottom:30px;left:-30px;background:var(--creme);padding:1rem 1.4rem;border-radius:14px;box-shadow:0 15px 35px rgba(73,59,53,.15);font-size:.85rem;display:flex;gap:.8rem;align-items:center}
+  .hero-badge i{width:42px;height:42px;border-radius:50%;background:var(--nude);display:grid;place-items:center;font-style:normal;color:var(--terracota);font-size:1.2rem}
+
+  /* Serviços */
+  .services{background:var(--creme)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem;margin-top:3.5rem}
+  .card{background:#fff;border-radius:20px;padding:2.4rem 2rem;border:1px solid var(--nude);transition:.35s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-8px);box-shadow:0 25px 50px rgba(163,101,80,.14);border-color:var(--rose)}
+  .card .ico{width:58px;height:58px;border-radius:50%;background:var(--nude);display:grid;place-items:center;margin-bottom:1.4rem}
+  .card .ico svg{width:28px;height:28px;stroke:var(--terracota);fill:none;stroke-width:1.5}
+  .card h3{font-size:1.6rem;margin-bottom:.7rem}
+  .card p{font-size:.95rem;flex:1;margin-bottom:1.4rem}
+  .card a{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terracota);font-weight:500;display:inline-flex;gap:.4rem;align-items:center}
+  .card a:hover{gap:.8rem}
+
+  /* Pilares */
+  .pillars{background:var(--cafe);color:var(--nude)}
+  .pillars h2{color:var(--creme)}
+  .pillars h2 em{color:var(--rose)}
+  .pillars .eyebrow{color:var(--rose)}
+  .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin:3.5rem 0}
+  .pillar{border-top:1px solid rgba(201,156,135,.4);padding-top:2rem}
+  .pillar .num{font-family:var(--serif);font-size:3rem;color:var(--rose);font-style:italic;line-height:1}
+  .pillar h3{color:var(--creme);font-size:1.7rem;margin:.8rem 0}
+  .pillar p{font-size:.95rem;opacity:.85}
+
+  /* Sobre */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
+  .about-art{position:relative}
+  .about-art .frame{aspect-ratio:4/5;border-radius:20px 200px 20px 20px;background:var(--nude);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .about-art .frame img{width:100%;height:100%;object-fit:cover}
+  .about-art .frame .ph{font-family:var(--serif);font-style:italic;font-size:6rem;color:var(--rose)}
+  .about-art::after{content:"";position:absolute;inset:24px -24px -24px 24px;border:1.5px solid var(--rose);border-radius:20px 200px 20px 20px;z-index:-1}
+  .about p{margin-bottom:1.2rem}
+  .quote{font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1.4;color:var(--terracota);border-left:2px solid var(--rose);padding-left:1.4rem;margin:2rem 0}
+
+  /* Como funciona */
+  .steps-sec{background:var(--nude)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem;counter-reset:s}
+  .step{background:var(--creme);border-radius:18px;padding:2rem 1.6rem;position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:2.4rem;font-style:italic;color:var(--terracota);display:block;margin-bottom:.6rem}
+  .step h3{font-size:1.35rem;margin-bottom:.5rem}
+  .step p{font-size:.92rem}
+
+  /* Contato / local */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:stretch}
+  .info{display:flex;flex-direction:column;gap:1.6rem;margin:2rem 0 2.4rem}
+  .info-item{display:flex;gap:1rem;align-items:flex-start}
+  .info-item .ic{flex:0 0 46px;height:46px;border-radius:50%;background:var(--nude);display:grid;place-items:center}
+  .info-item svg{width:20px;height:20px;stroke:var(--terracota);fill:none;stroke-width:1.6}
+  .info-item b{display:block;font-weight:500;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terracota)}
+  .map{border-radius:20px;overflow:hidden;min-height:420px;box-shadow:0 20px 45px rgba(73,59,53,.12)}
+  .map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.25) saturate(.85)}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--terracota),var(--rose));color:var(--creme);text-align:center;padding:90px 0}
+  .cta h2{color:var(--creme)}
+  .cta p{max-width:600px;margin:0 auto 2.2rem;opacity:.95}
+  .cta .btn{background:var(--creme);color:var(--terracota);border-color:var(--creme)}
+  .cta .btn:hover{background:var(--cafe);color:var(--creme);border-color:var(--cafe)}
+
+  /* Footer */
+  footer{background:var(--cafe);color:var(--nude);padding:60px 0 30px;font-size:.9rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+  footer .logo{color:var(--creme)}
+  footer .logo small{color:var(--rose)}
+  footer h4{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--creme);margin-bottom:1rem}
+  footer ul{list-style:none}
+  footer li{margin-bottom:.5rem}
+  footer a:hover{color:var(--rose)}
+  .social{display:flex;gap:.8rem;margin-top:1.2rem}
+  .social a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(234,214,200,.35);display:grid;place-items:center;transition:.3s}
+  .social a:hover{background:var(--terracota);border-color:var(--terracota)}
+  .social svg{width:18px;height:18px;fill:var(--nude)}
+  .copy{border-top:1px solid rgba(234,214,200,.18);padding-top:1.6rem;text-align:center;font-size:.8rem;opacity:.75}
+
+  /* WhatsApp flutuante */
+  .wpp-float{position:fixed;right:24px;bottom:24px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.2);z-index:200;transition:.3s}
+  .wpp-float:hover{transform:scale(1.08)}
+  .wpp-float svg{width:32px;height:32px;fill:#fff}
+
+  /* Animação */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* Responsivo */
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+    .hero-art{max-width:380px;margin:0 auto;width:100%}
+    .hero-badge{left:0}
+    .pillar-grid{grid-template-columns:1fr;gap:2rem}
+    .steps{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .about-art{max-width:400px;margin:0 auto;width:100%}
+  }
+  @media (max-width:860px){
+    .burger{display:block;z-index:110}
+    .menu{position:fixed;inset:0;background:var(--creme);flex-direction:column;justify-content:center;gap:2rem;transform:translateX(100%);transition:.4s}
+    .menu.open{transform:none}
+    .menu a{font-size:1.3rem;font-family:var(--serif)}
+  }
+  @media (max-width:560px){
+    section{padding:70px 0}
+    .steps{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#inicio" class="logo">Marialice Segatto<small>Psicóloga</small></a>
+    <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#servicos">Atendimentos</a></li>
+      <li><a href="#sobre">Sobre mim</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a class="btn wpp-link" href="#">Agendar</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Psicologia clínica · Psicanálise · Goiânia</span>
+      <h1>Um espaço de escuta para você <em>se compreender</em> com mais leveza</h1>
+      <p class="lead">Atendimento psicológico acolhedor e ético, com base na psicanálise, para quem deseja olhar para suas angústias, entender seus padrões e construir novos caminhos para a própria vida.</p>
+      <div class="hero-actions">
+        <a class="btn wpp-link" href="#">
+          <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          Agendar consulta
+        </a>
+        <a class="btn btn-outline" href="#servicos">Conheça os atendimentos</a>
+      </div>
+      <p class="crp"><strong>CRP 09/009142</strong> · Atendimento presencial no Setor Oeste</p>
+    </div>
+    <div class="reveal" style="position:relative">
+      <div class="hero-art">
+        <!-- Para usar uma foto: troque o bloco abaixo por <img src="foto.jpg" alt="Psicóloga Marialice Segatto"> -->
+        <div class="monogram"><b>MS</b><span>Psicologia &amp; Psicanálise</span></div>
+      </div>
+      <div class="hero-badge"><i>✦</i><div><b style="font-weight:500">Seg. a Sex.</b><br>7h30 às 19h30</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="container center">
+    <span class="eyebrow reveal">Atendimentos</span>
+    <h2 class="reveal">Cuidado psicológico <em>para cada momento</em></h2>
+    <p class="lead reveal">Cada pessoa chega com uma história única. Os atendimentos são pensados para respeitar o seu tempo, a sua singularidade e aquilo que você deseja transformar.</p>
+    <div class="cards" style="text-align:left">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21c-4.5-3-8-6.2-8-10.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8 3.8C20 14.8 16.5 18 12 21z"/></svg></div>
+        <h3>Consulta em Psicanálise</h3>
+        <p>Um espaço de fala livre, onde aquilo que se repete, angustia ou paralisa pode ser escutado e ganhar novos sentidos a partir da sua própria história.</p>
+        <a class="wpp-link" href="#" data-msg="Olá, Marialice! Gostaria de saber mais sobre a consulta em psicanálise.">Agendar consulta →</a>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <h3>Psicoterapia Psicanalítica</h3>
+        <p>Acompanhamento contínuo que busca compreender a origem das dores emocionais e os padrões inconscientes, indo além do alívio imediato dos sintomas.</p>
+        <a class="wpp-link" href="#" data-msg="Olá, Marialice! Gostaria de saber mais sobre a psicoterapia psicanalítica.">Agendar consulta →</a>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12c2-5 14-5 16 0-2 5-14 5-16 0z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3>Psicoterapia</h3>
+        <p>Atendimento para quem enfrenta ansiedade, tristeza, conflitos nos relacionamentos, lutos ou momentos de mudança e precisa de um lugar seguro para elaborar o que sente.</p>
+        <a class="wpp-link" href="#" data-msg="Olá, Marialice! Gostaria de agendar uma sessão de psicoterapia.">Agendar consulta →</a>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <h3>Avaliação Psicológica</h3>
+        <p>Processo técnico e cuidadoso, com entrevistas e instrumentos reconhecidos, para compreender aspectos emocionais, cognitivos e comportamentais com clareza.</p>
+        <a class="wpp-link" href="#" data-msg="Olá, Marialice! Gostaria de saber mais sobre a avaliação psicológica.">Agendar avaliação →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="pillars">
+  <div class="container">
+    <span class="eyebrow reveal">Como eu trabalho</span>
+    <h2 class="reveal">Três pilares que <em>sustentam</em> o atendimento</h2>
+    <div class="pillar-grid">
+      <div class="pillar reveal">
+        <div class="num">01</div>
+        <h3>Escuta sem julgamentos</h3>
+        <p>Aqui você pode falar sobre o que sente com liberdade. O consultório é um espaço de acolhimento, sigilo e respeito à sua história.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="num">02</div>
+        <h3>Profundidade</h3>
+        <p>Mais do que tratar o sintoma, o trabalho busca compreender suas raízes, para que as mudanças sejam consistentes e duradouras.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="num">03</div>
+        <h3>Olhar singular</h3>
+        <p>Não existem fórmulas prontas. Cada processo é construído a partir de quem você é, do seu ritmo e das suas necessidades.</p>
+      </div>
+    </div>
+    <a class="btn wpp-link reveal" href="#">Agendar consulta</a>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-art reveal">
+      <div class="frame">
+        <!-- Para usar uma foto: troque o span abaixo por <img src="foto-sobre.jpg" alt="Marialice Segatto"> -->
+        <span class="ph">Marialice</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Sobre mim</span>
+      <h2>Olá, eu sou <em>Marialice Segatto</em></h2>
+      <p>Sou psicóloga clínica, registrada no CRP 09/009142, e atendo em Goiânia. Meu trabalho é orientado pela psicanálise, uma abordagem que valoriza a palavra, a história e a singularidade de cada pessoa.</p>
+      <p>Acredito que o sofrimento psíquico não é sinal de fraqueza, mas um chamado para olhar com mais cuidado para si. No consultório, ofereço uma escuta atenta e ética para que você possa se compreender melhor e encontrar formas mais leves de viver.</p>
+      <p class="quote">“Falar sobre o que dói é o primeiro passo para transformar a forma como isso nos afeta.”</p>
+      <a class="btn wpp-link" href="#">Quero conversar</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="steps-sec" id="como-funciona">
+  <div class="container center">
+    <span class="eyebrow reveal">Primeiro passo</span>
+    <h2 class="reveal">Como <em>funciona</em> o agendamento</h2>
+    <div class="steps" style="text-align:left">
+      <div class="step reveal"><h3>Contato</h3><p>Envie uma mensagem pelo WhatsApp contando brevemente o que você procura.</p></div>
+      <div class="step reveal"><h3>Agendamento</h3><p>Escolhemos juntos o melhor dia e horário, de segunda a sexta, das 7h30 às 19h30.</p></div>
+      <div class="step reveal"><h3>Primeira sessão</h3><p>Um encontro para nos conhecermos, você falar sobre sua demanda e tirar dúvidas.</p></div>
+      <div class="step reveal"><h3>Acompanhamento</h3><p>Definimos juntos a continuidade do processo, sempre respeitando o seu tempo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Contato e localização</span>
+      <h2>Venha <em>me visitar</em></h2>
+      <div class="info">
+        <div class="info-item"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><b>Endereço</b>R. 3, 54 – St. Oeste<br>Goiânia – GO, 74115-050</div></div>
+        <div class="info-item"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <div><b>Telefone / WhatsApp</b><a href="tel:+5562983018283">(62) 98301-8283</a></div></div>
+        <div class="info-item"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><b>Horário</b>Segunda a sexta: 7h30 às 19h30<br>Sábado e domingo: fechado</div></div>
+        <div class="info-item"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></span>
+          <div><b>Instagram</b><a href="https://www.instagram.com/marialicesegattopsicologa/" target="_blank" rel="noopener">@marialicesegattopsicologa</a></div></div>
+      </div>
+      <a class="btn wpp-link" href="#">Agendar pelo WhatsApp</a>
+    </div>
+    <div class="map reveal">
+      <iframe src="https://maps.google.com/maps?q=R.%203%2C%2054%20-%20St.%20Oeste%2C%20Goi%C3%A2nia%20-%20GO%2C%2074115-050&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Mapa do consultório" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container reveal">
+    <h2>Dê o primeiro passo em direção ao seu <em style="color:var(--creme)">bem-estar</em></h2>
+    <p>Cuidar da saúde emocional é um ato de coragem. Se sentir que é o momento, estou aqui para te ouvir.</p>
+    <a class="btn wpp-link" href="#">Agendar minha consulta</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">Marialice Segatto<small>Psicóloga · CRP 09/009142</small></div>
+        <p style="margin-top:1.2rem;max-width:320px">Psicanálise, psicoterapia e avaliação psicológica em Goiânia.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/marialicesegattopsicologa/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1c-1.6.1-3 .4-4.2 1.6S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2zm-2.1 10a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.6 4.7c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a>
+          <a class="wpp-link" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#servicos">Atendimentos</a></li>
+          <li><a href="#sobre">Sobre mim</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <ul>
+          <li>R. 3, 54 – St. Oeste, Goiânia – GO</li>
+          <li><a href="tel:+5562983018283">(62) 98301-8283</a></li>
+          <li>Seg. a sex. · 7h30 às 19h30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="ano"></span> Marialice Segatto · Psicóloga · CRP 09/009142 · Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="wpp-float wpp-link" href="#" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script>
+  // WhatsApp com mensagem pré-preenchida
+  const WPP = '5562983018283';
+  const msgPadrao = 'Olá, Marialice! Vi seu site e gostaria de agendar uma consulta.';
+  document.querySelectorAll('.wpp-link').forEach(a => {
+    const msg = a.dataset.msg || msgPadrao;
+    a.href = 'https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  // Header ao rolar
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+
+  // Menu mobile
+  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', () => { burger.classList.toggle('open'); menu.classList.toggle('open'); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
+
+  // Animação ao aparecer
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
